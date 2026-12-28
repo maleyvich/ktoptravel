@@ -1,7 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Карта Казахстана: города и курорты</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#007f99"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="claude:search" content="Интерактивная карта Казахстана с городами и курортами. Можно открыть краткую сводку и подробности о месте, добавить свои точки и фотографии.">
 <style>
 :root{--bg:#e9f0f1;--card:#fff;--ink:#17323a;--mut:#5b7178;--land:#f3e6b8;--edge:#a8904a;--city:#0a7e8c;--resort:#b8456b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
@@ -95,6 +94,9 @@ html:not([data-skin=flag]) #tabs{background:color-mix(in srgb,var(--bg) 92%,tran
 .bgs::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--card) 92%,transparent) 30%,color-mix(in srgb,var(--card) 45%,transparent))}#route li>button{text-shadow:0 0 6px var(--card),0 0 3px var(--card)}
 #route li>button{text-decoration-color:var(--city)!important;text-decoration-thickness:3px}#route li.resort>button{text-decoration-color:var(--resort)!important}
 @media(max-width:599px){.maps{flex-wrap:nowrap}.maps a{font-size:0!important;gap:0;padding:0;width:42px;height:36px;justify-content:center}.maps img{width:24px;height:24px}#mini{max-height:20vh}#route li{min-height:150px!important}#route li:first-child{min-height:88px!important}}
+#route li>button{text-decoration-skip-ink:none;-webkit-text-decoration-skip:none;text-underline-offset:6px!important;padding-bottom:6px!important}
+#t-way>p{display:flex;margin:8px 0;line-height:1.4}#t-way>p>label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;white-space:normal;max-width:100%}#t-way select{max-width:100%;min-height:40px;line-height:1.3}#t-way>details.box{position:relative}
+body::after{content:'';position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:4;pointer-events:none}
 </style></head><body><main>
 <header><select id="lang" aria-label="Language"><option value="ru">🇷🇺 Русский</option><option value="kk">🇰🇿 Қазақша</option><option value="en">🇬🇧 English</option></select><h1>Города и курорты Казахстана</h1></header>
 <nav id="tabs"><button data-t="map">Карта</button><button data-t="way">Маршрут</button><button data-t="set">Настройки</button></nav>
@@ -398,5 +400,4 @@ $('wrap').addEventListener('wheel',e=>{const w=$('wrap'),m=$('map'),r=m.getBound
 if(Math.abs(next-r.width)<1)return;e.preventDefault();cancelAnimationFrame(anim);pinned=false;$('pop').hidden=true;const fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;zoom(next);const n=m.getBoundingClientRect();w.scrollLeft+=n.left+fx*n.width-e.clientX;w.scrollTop+=n.top+fy*n.height-e.clientY},{passive:false});
 </script>
 
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
 </body></html>
