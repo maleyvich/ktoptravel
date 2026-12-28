@@ -1,6 +1,7 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Карта Казахстана: города и курорты</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#007f99"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="claude:search" content="Интерактивная карта Казахстана с городами и курортами. Можно открыть краткую сводку и подробности о месте, добавить свои точки и фотографии.">
 <style>
 :root{--bg:#e9f0f1;--card:#fff;--ink:#17323a;--mut:#5b7178;--land:#f3e6b8;--edge:#a8904a;--city:#0a7e8c;--resort:#b8456b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
@@ -400,4 +401,5 @@ $('wrap').addEventListener('wheel',e=>{const w=$('wrap'),m=$('map'),r=m.getBound
 if(Math.abs(next-r.width)<1)return;e.preventDefault();cancelAnimationFrame(anim);pinned=false;$('pop').hidden=true;const fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;zoom(next);const n=m.getBoundingClientRect();w.scrollLeft+=n.left+fx*n.width-e.clientX;w.scrollTop+=n.top+fy*n.height-e.clientY},{passive:false});
 </script>
 
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
 </body></html>
